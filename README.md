@@ -1,4 +1,4 @@
-# Web Utilities
+# Web-Utilities
 Minor miscellaneous web utilities.
 ## [Acronym Generator](https://quartzies.github.io/Web-Utilities/Acronym%20Generator/)
 A tool to generate acronyms/initialisms.

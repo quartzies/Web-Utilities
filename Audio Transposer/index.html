@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Audio Transposer</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .controls {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+</style>
+</head>
+<body>
+
+<input type="file" id="audioFile" accept="audio/*">
+<audio id="audioPlayer" controls></audio>
+
+<div class="controls">
+  <input type="number" id="speedPercent" min="10" max="1000" value="100">
+  <span>%</span>
+  <label>
+    <input type="checkbox" id="affectPitch" checked>
+    Affect pitch
+  </label>
+</div>
+
+<script>
+const audioFile = document.getElementById('audioFile');
+const audioPlayer = document.getElementById('audioPlayer');
+const speedInput = document.getElementById('speedPercent');
+const affectPitch = document.getElementById('affectPitch');
+
+audioFile.addEventListener('change', () => {
+  const file = audioFile.files[0];
+  if (!file) return;
+  audioPlayer.src = URL.createObjectURL(file);
+  audioPlayer.load();
+  audioPlayer.playbackRate = 1;
+  speedInput.value = 100;
+});
+
+function updatePlaybackRate() {
+  const speed = Math.max(10, Math.min(1000, Number(speedInput.value))) / 100;
+  if (affectPitch.checked) {
+    audioPlayer.playbackRate = speed;
+    audioPlayer.preservesPitch = false;
+  } else {
+    audioPlayer.playbackRate = speed;
+    audioPlayer.preservesPitch = true;
+  }
+}
+
+speedInput.addEventListener('input', updatePlaybackRate);
+affectPitch.addEventListener('change', updatePlaybackRate);
+</script>
+
+</body>
+</html>

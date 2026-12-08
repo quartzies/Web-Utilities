@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Money Counter</title>
+</head>
+<body>
+    <div style="text-align: center; margin-top: 50px;">
+        <h1 id="money">0.00$</h1>
+
+        <button onclick="addMoney(0.01)">+1 Penny</button>
+        <button onclick="addMoney(0.05)">+5 Penny</button>
+        <button onclick="addMoney(0.10)">+10 Penny</button>
+        <button onclick="addMoney(0.25)">+25 Penny</button>
+        <button onclick="addMoney(1)">+1 Dollar</button>
+        <button onclick="addMoney(5)">+5 Dollar</button>
+        <button onclick="addMoney(10)">+10 Dollar</button>
+        <button onclick="addMoney(20)">+20 Dollar</button>
+        <button onclick="addMoney(50)">+50 Dollar</button>
+        <button onclick="addMoney(100)">+100 Dollar</button>
+    </div>
+
+    <script>
+        let total = 0;
+
+        function addMoney(amount) {
+            total += amount;
+            document.getElementById('money').innerText = total.toFixed(2) + "$";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>XML Builder</title>
+</head>
+<body>
+<center>
+  <h2>XML Builder</h2>
+
+  <button onclick="addFields()">+</button>
+
+  <div id="container"></div>
+
+  <br>
+  <textarea id="output" rows="15" cols="60" disabled></textarea>
+</center>
+
+<script>
+function addFields() {
+  const container = document.getElementById("container");
+
+  const nameInput = document.createElement("input");
+  nameInput.placeholder = "name";
+  nameInput.oninput = updateXML;
+
+  const contentInput = document.createElement("input");
+  contentInput.placeholder = "content";
+  contentInput.oninput = updateXML;
+
+  const commentInput = document.createElement("input");
+  commentInput.placeholder = "comment";
+  commentInput.oninput = updateXML;
+
+  container.appendChild(document.createElement("br"));
+  container.appendChild(nameInput);
+  container.appendChild(contentInput);
+  container.appendChild(commentInput);
+}
+
+function escapeXML(str) {
+  if (!str) return "";
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function updateXML() {
+  const container = document.getElementById("container");
+  const inputs = container.getElementsByTagName("input");
+
+  let xml = "";
+
+  for (let i = 0; i < inputs.length; i += 3) {
+    const tag = inputs[i].value.trim();
+    const content = inputs[i + 1].value.trim();
+    const comment = inputs[i + 2].value.trim();
+
+    if (tag) {
+      if (comment) {
+        xml += `<!-- ${escapeXML(comment)} -->\n`;
+      }
+      xml += `<${escapeXML(tag)}>${escapeXML(content)}</${escapeXML(tag)}>\n`;
+    }
+  }
+
+  document.getElementById("output").value = xml;
+}
+</script>
+</body>
+</html>

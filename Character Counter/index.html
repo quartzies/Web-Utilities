@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Character Counter</title>
+</head>
+<body>
+  <h2>Character Counter</h2>
+  <textarea id="text" rows="6" cols="40" placeholder="Type or paste text here..." oninput="updateCount()"></textarea>
+  <br><br>
+  <input type="text" id="charCount" readonly placeholder="Character count...">
+  <input type="text" id="wordCount" readonly placeholder="Word count...">
+
+  <script>
+    function updateCount() {
+      const text = document.getElementById('text').value;
+      document.getElementById('charCount').value = text.length + ' characters';
+      document.getElementById('wordCount').value = (text.trim() === '' ? 0 : text.trim().split(/\s+/).length) + ' words';
+    }
+  </script>
+</body>
+</html>

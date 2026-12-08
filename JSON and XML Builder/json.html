@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JSON Builder</title>
+</head>
+<body>
+<center>
+  <h2>JSON Builder</h2>
+
+  <label for="mode">Output Mode:</label>
+  <select id="mode" onchange="updateJSON()">
+    <option value="array">Array of Objects</option>
+    <option value="object">One Big Object</option>
+  </select>
+  <br><br>
+
+  <button onclick="addFields()">+</button>
+
+  <div id="container"></div>
+
+  <br>
+  <textarea id="output" rows="10" cols="50" disabled></textarea>
+</center>
+
+<script>
+function addFields() {
+  const container = document.getElementById("container");
+
+  const nameInput = document.createElement("input");
+  nameInput.placeholder = "name";
+  nameInput.oninput = updateJSON;
+
+  const contentInput = document.createElement("input");
+  contentInput.placeholder = "content";
+  contentInput.oninput = updateJSON;
+
+  container.appendChild(document.createElement("br"));
+  container.appendChild(nameInput);
+  container.appendChild(contentInput);
+}
+
+function updateJSON() {
+  const container = document.getElementById("container");
+  const inputs = container.getElementsByTagName("input");
+  const mode = document.getElementById("mode").value;
+
+  if (mode === "array") {
+    let data = [];
+    for (let i = 0; i < inputs.length; i += 2) {
+      const key = inputs[i].value;
+      const value = inputs[i+1].value;
+      if (key) {
+        let obj = {};
+        obj[key] = value;
+        data.push(obj);
+      }
+    }
+    document.getElementById("output").value = JSON.stringify(data, null, 2);
+  } else {
+    let data = {};
+    for (let i = 0; i < inputs.length; i += 2) {
+      const key = inputs[i].value;
+      const value = inputs[i+1].value;
+      if (key) {
+        data[key] = value;
+      }
+    }
+    document.getElementById("output").value = JSON.stringify(data, null, 2);
+  }
+}
+</script>
+</body>
+</html>
